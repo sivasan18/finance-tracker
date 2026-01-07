@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Finance, Expense & Investment Tracker - Track income, expenses, investments, EMIs, and savings goals">
+    <meta name="theme-color" content="#6366f1">
+    <title>Finance Tracker | Personal Finance Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">💰</span>
+                <span class="brand-text">FinanceTracker</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-text">Dashboard</span>
+                </button>
+                <button class="nav-tab" data-tab="income">
+                    <span class="tab-icon">💵</span>
+                    <span class="tab-text">Income</span>
+                </button>
+                <button class="nav-tab" data-tab="expenses">
+                    <span class="tab-icon">🛒</span>
+                    <span class="tab-text">Expenses</span>
+                </button>
+                <button class="nav-tab" data-tab="investments">
+                    <span class="tab-icon">📈</span>
+                    <span class="tab-text">Investments</span>
+                </button>
+                <button class="nav-tab" data-tab="emi">
+                    <span class="tab-icon">🏦</span>
+                    <span class="tab-text">EMI</span>
+                </button>
+                <button class="nav-tab" data-tab="savings">
+                    <span class="tab-icon">🎯</span>
+                    <span class="tab-text">Savings</span>
+                </button>
+                <button class="nav-tab" data-tab="reports">
+                    <span class="tab-icon">📋</span>
+                    <span class="tab-text">Reports</span>
+                </button>
+                <button class="nav-tab" data-tab="settings">
+                    <span class="tab-icon">⚙️</span>
+                    <span class="tab-text">Settings</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content active">
+            <h1 class="page-title">Dashboard</h1>
+            
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card income-card">
+                    <div class="card-icon">💵</div>
+                    <div class="card-info">
+                        <span class="card-label">Monthly Income</span>
+                        <span class="card-value" id="dash-income">₹0</span>
+                    </div>
+                </div>
+                <div class="summary-card expense-card">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-info">
+                        <span class="card-label">Monthly Expenses</span>
+                        <span class="card-value" id="dash-expenses">₹0</span>
+                    </div>
+                </div>
+                <div class="summary-card savings-card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-info">
+                        <span class="card-label">Savings</span>
+                        <span class="card-value" id="dash-savings">₹0</span>
+                    </div>
+                </div>
+                <div class="summary-card investment-card">
+                    <div class="card-icon">📈</div>
+                    <div class="card-info">
+                        <span class="card-label">Investments</span>
+                        <span class="card-value" id="dash-investments">₹0</span>
+                    </div>
+                </div>
+                <div class="summary-card pnl-card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-info">
+                        <span class="card-label">Profit/Loss</span>
+                        <span class="card-value" id="dash-pnl">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="dashboard-charts">
+                <div class="chart-card">
+                    <h3 class="chart-title">Expense Breakdown</h3>
+                    <div class="chart-container" id="expense-chart"></div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Income vs Expenses</h3>
+                    <div class="chart-container" id="income-expense-chart"></div>
+                </div>
+            </div>
+
+            <!-- EMI & Savings Overview -->
+            <div class="dashboard-overview">
+                <div class="overview-card">
+                    <h3 class="overview-title">EMI Summary</h3>
+                    <div class="overview-content" id="emi-overview">
+                        <p class="empty-state">No active EMIs</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <h3 class="overview-title">Savings Goals</h3>
+                    <div class="overview-content" id="savings-overview">
+                        <p class="empty-state">No savings goals set</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Income Tab -->
+        <section id="income" class="tab-content">
+            <h1 class="page-title">Income</h1>
+            
+            <!-- Income Form -->
+            <div class="form-card">
+                <h3 class="form-title">Add Income</h3>
+                <form id="income-form" class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="income-date">Date</label>
+                            <input type="date" id="income-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-source">Source</label>
+                            <select id="income-source" required>
+                                <option value="">Select Source</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Business">Business</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Investment">Investment Returns</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="income-amount">Amount (₹)</label>
+                            <input type="number" id="income-amount" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-notes">Notes</label>
+                            <input type="text" id="income-notes" placeholder="Optional notes">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Income</button>
+                </form>
+            </div>
+
+            <!-- Monthly Summary -->
+            <div class="summary-bar">
+                <span class="summary-label">Monthly Total:</span>
+                <span class="summary-value" id="income-monthly-total">₹0</span>
+            </div>
+
+            <!-- Income List -->
+            <div class="entries-list" id="income-list">
+                <p class="empty-state">No income entries yet. Add your first income above.</p>
+            </div>
+        </section>
+
+        <!-- Expenses Tab -->
+        <section id="expenses" class="tab-content">
+            <h1 class="page-title">Expenses</h1>
+            
+            <!-- Expense Form -->
+            <div class="form-card">
+                <h3 class="form-title">Add Expense</h3>
+                <form id="expense-form" class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expense-date">Date</label>
+                            <input type="date" id="expense-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-category">Category</label>
+                            <select id="expense-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Food">Food</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Bills">Bills</option>
+                                <option value="EMI">EMI</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expense-amount">Amount (₹)</label>
+                            <input type="number" id="expense-amount" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-notes">Notes</label>
+                            <input type="text" id="expense-notes" placeholder="Optional notes">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </form>
+            </div>
+
+            <!-- Category Summary -->
+            <div class="category-summary" id="category-summary"></div>
+
+            <!-- Monthly Summary -->
+            <div class="summary-bar">
+                <span class="summary-label">Monthly Total:</span>
+                <span class="summary-value expense" id="expense-monthly-total">₹0</span>
+            </div>
+
+            <!-- Expense List -->
+            <div class="entries-list" id="expense-list">
+                <p class="empty-state">No expense entries yet. Add your first expense above.</p>
+            </div>
+        </section>
+
+        <!-- Investments Tab -->
+        <section id="investments" class="tab-content">
+            <h1 class="page-title">Investments</h1>
+            
+            <!-- Investment Summary -->
+            <div class="investment-summary">
+                <div class="inv-summary-item">
+                    <span class="inv-label">Total Invested</span>
+                    <span class="inv-value" id="total-invested">₹0</span>
+                </div>
+                <div class="inv-summary-item">
+                    <span class="inv-label">Current Value</span>
+                    <span class="inv-value" id="current-value">₹0</span>
+                </div>
+                <div class="inv-summary-item">
+                    <span class="inv-label">Net P&L</span>
+                    <span class="inv-value" id="net-pnl">₹0</span>
+                </div>
+            </div>
+
+            <!-- Investment Form -->
+            <div class="form-card">
+                <h3 class="form-title">Add Investment</h3>
+                <form id="investment-form" class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-name">Name</label>
+                            <input type="text" id="inv-name" placeholder="e.g., Reliance Industries" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-type">Type</label>
+                            <select id="inv-type" required>
+                                <option value="">Select Type</option>
+                                <option value="Stocks">Stocks</option>
+                                <option value="Mutual Funds">Mutual Funds</option>
+                                <option value="Gold">Gold</option>
+                                <option value="Fixed Deposit">Fixed Deposit</option>
+                                <option value="Crypto">Crypto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-buy-price">Buy Price (₹)</label>
+                            <input type="number" id="inv-buy-price" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-quantity">Quantity</label>
+                            <input type="number" id="inv-quantity" min="0" step="0.001" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-current-price">Current Price (₹)</label>
+                            <input type="number" id="inv-current-price" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Investment</button>
+                </form>
+            </div>
+
+            <!-- Investment List -->
+            <div class="investment-list" id="investment-list">
+                <p class="empty-state">No investments yet. Add your first investment above.</p>
+            </div>
+        </section>
+
+        <!-- EMI Tab -->
+        <section id="emi" class="tab-content">
+            <h1 class="page-title">EMI Tracker</h1>
+            
+            <!-- EMI Summary -->
+            <div class="emi-summary">
+                <div class="emi-summary-item">
+                    <span class="emi-label">Active EMIs</span>
+                    <span class="emi-value" id="active-emi-count">0</span>
+                </div>
+                <div class="emi-summary-item">
+                    <span class="emi-label">Monthly EMI Total</span>
+                    <span class="emi-value" id="monthly-emi-total">₹0</span>
+                </div>
+            </div>
+
+            <!-- EMI Form -->
+            <div class="form-card">
+                <h3 class="form-title">Add EMI</h3>
+                <form id="emi-form" class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emi-name">Loan Name</label>
+                            <input type="text" id="emi-name" placeholder="e.g., Home Loan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emi-principal">Principal (₹)</label>
+                            <input type="number" id="emi-principal" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emi-amount">Monthly EMI (₹)</label>
+                            <input type="number" id="emi-amount" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emi-start">Start Date</label>
+                            <input type="date" id="emi-start" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emi-end">End Date</label>
+                            <input type="date" id="emi-end" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add EMI</button>
+                </form>
+            </div>
+
+            <!-- EMI List -->
+            <div class="emi-list" id="emi-list">
+                <p class="empty-state">No EMIs added yet. Add your first EMI above.</p>
+            </div>
+        </section>
+
+        <!-- Savings Goals Tab -->
+        <section id="savings" class="tab-content">
+            <h1 class="page-title">Savings Goals</h1>
+            
+            <!-- Savings Form -->
+            <div class="form-card">
+                <h3 class="form-title">Create Savings Goal</h3>
+                <form id="savings-form" class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goal-name">Goal Name</label>
+                            <input type="text" id="goal-name" placeholder="e.g., Emergency Fund" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target">Target Amount (₹)</label>
+                            <input type="number" id="goal-target" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goal-current">Current Saved (₹)</label>
+                            <input type="number" id="goal-current" min="0" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-date">Target Date</label>
+                            <input type="date" id="goal-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Goal</button>
+                </form>
+            </div>
+
+            <!-- Savings Goals List -->
+            <div class="savings-list" id="savings-list">
+                <p class="empty-state">No savings goals yet. Create your first goal above.</p>
+            </div>
+        </section>
+
+        <!-- Reports Tab -->
+        <section id="reports" class="tab-content">
+            <h1 class="page-title">Reports</h1>
+            
+            <!-- Report Type Selection -->
+            <div class="report-controls">
+                <div class="report-type-select">
+                    <label for="report-type">Report Type:</label>
+                    <select id="report-type">
+                        <option value="monthly">Monthly Summary</option>
+                        <option value="yearly">Yearly Summary</option>
+                        <option value="category">Expense by Category</option>
+                        <option value="investment">Investment Performance</option>
+                        <option value="emi">EMI Report</option>
+                        <option value="savings">Savings Progress</option>
+                    </select>
+                </div>
+                <div class="report-period">
+                    <label for="report-month">Month:</label>
+                    <input type="month" id="report-month">
+                </div>
+                <button class="btn btn-secondary" id="generate-report">Generate Report</button>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="export-controls">
+                <button class="btn btn-outline" id="export-csv">Export CSV</button>
+                <button class="btn btn-outline" id="export-json">Export JSON</button>
+            </div>
+
+            <!-- Report Content -->
+            <div class="report-content" id="report-content">
+                <p class="empty-state">Select a report type and click Generate Report.</p>
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="settings" class="tab-content">
+            <h1 class="page-title">Settings</h1>
+            
+            <!-- Theme Toggle -->
+            <div class="settings-card">
+                <h3 class="settings-title">Appearance</h3>
+                <div class="settings-option">
+                    <span class="option-label">Theme</span>
+                    <div class="theme-toggle">
+                        <button class="theme-btn active" data-theme="light">☀️ Light</button>
+                        <button class="theme-btn" data-theme="dark">🌙 Dark</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="settings-card">
+                <h3 class="settings-title">Backup & Restore</h3>
+                <div class="settings-option">
+                    <span class="option-label">Export all data as JSON backup</span>
+                    <button class="btn btn-secondary" id="export-backup">Export Backup</button>
+                </div>
+                <div class="settings-option">
+                    <span class="option-label">Import data from JSON backup</span>
+                    <input type="file" id="import-file" accept=".json" hidden>
+                    <button class="btn btn-secondary" id="import-backup">Import Backup</button>
+                </div>
+            </div>
+
+            <!-- Reset Data -->
+            <div class="settings-card danger">
+                <h3 class="settings-title">Danger Zone</h3>
+                <div class="settings-option">
+                    <span class="option-label">Reset all data (requires password)</span>
+                    <button class="btn btn-danger" id="reset-data">Reset All Data</button>
+                </div>
+                <div class="settings-option">
+                    <span class="option-label">Set/Change reset password</span>
+                    <button class="btn btn-secondary" id="set-password">Set Password</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Confirm</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/income.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/investments.js"></script>
+    <script src="js/emi.js"></script>
+    <script src="js/savings.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>
